@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Page de connexion -->
+        <div id="loginPage" class="page active">
+            <div class="login-container">
+                <h1><i class="fas fa-tasks"></i> Todo App</h1>
+                <div class="auth-forms">
+                    <div class="form-container">
+                        <h2>Connexion</h2>
+                        <form id="loginForm">
+                            <input type="email" id="loginEmail" placeholder="Email" required>
+                            <input type="password" id="loginPassword" placeholder="Mot de passe" required>
+                            <button type="submit">Se connecter</button>
+                        </form>
+                        <p>Pas de compte ? <a href="#" id="showSignup">S'inscrire</a></p>
+                    </div>
+
+                    <div class="form-container" id="signupContainer" style="display:none;">
+                        <h2>Inscription</h2>
+                        <form id="signupForm">
+                            <input type="email" id="signupEmail" placeholder="Email" required>
+                            <input type="password" id="signupPassword" placeholder="Mot de passe" required>
+                            <input type="password" id="confirmPassword" placeholder="Confirmer le mot de passe"
+                                required>
+                            <button type="submit">S'inscrire</button>
+                        </form>
+                        <p>Déjà un compte ? <a href="#" id="showLogin">Se connecter</a></p>
+                    </div>
+
+                    <div class="form-container" id="confirmContainer" style="display:none;">
+                        <h2>Confirmation</h2>
+                        <p>Veuillez entrer le code de confirmation envoyé à votre email :</p>
+                        <form id="confirmForm">
+                            <input type="text" id="confirmationCode" placeholder="Code de confirmation" required>
+                            <button type="submit">Confirmer</button>
+                        </form>
+                    </div>
+                </div>
+                <div id="authError" class="error-message"></div>
+            </div>
+        </div>
+
+        <!-- Page principale des tâches -->
+        <div id="todoPage" class="page">
+            <header>
+                <h1><i class="fas fa-tasks"></i> Mes Tâches</h1>
+                <div class="header-controls">
+                    <span id="userEmail" class="user-info"></span>
+                    <button id="logoutBtn" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Déconnexion
+                    </button>
+                </div>
+            </header>
+
+            <main>
+                <div class="add-task-container">
+                    <form id="addTaskForm">
+                        <input type="text" id="taskTitle" placeholder="Titre de la tâche..." required>
+                        <textarea id="taskDescription" placeholder="Description (optionnel)"></textarea>
+                        <button type="submit">
+                            <i class="fas fa-plus"></i> Ajouter
+                        </button>
+                    </form>
+                </div>
+
+                <div class="tasks-container">
+                    <div class="tasks-header">
+                        <h2>Vos tâches</h2>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-filter="all">Toutes</button>
+                            <button class="filter-btn" data-filter="pending">En cours</button>
+                            <button class="filter-btn" data-filter="completed">Terminées</button>
+                        </div>
+                    </div>
+
+                    <div id="tasksLoading" class="loading">
+                        <i class="fas fa-spinner fa-spin"></i> Chargement...
+                    </div>
+
+                    <div id="tasksList" class="tasks-list"></div>
+
+                    <div id="noTasks" class="no-tasks" style="display:none;">
+                        <i class="fas fa-clipboard-list"></i>
+                        <p>Aucune tâche pour le moment</p>
+                        <small>Ajoutez votre première tâche ci-dessus !</small>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal de confirmation -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <h3>Confirmer la suppression</h3>
+            <p>Êtes-vous sûr de vouloir supprimer cette tâche ?</p>
+            <div class="modal-actions">
+                <button id="confirmDelete" class="btn-danger">Supprimer</button>
+                <button id="cancelDelete" class="btn-secondary">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/amazon-cognito-identity-js/6.3.6/amazon-cognito-identity.min.js"></script>
+    <script src="config.js"></script>
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
